@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+	<nav class="navbar navbar-expand-lg bg-body-tertiary">
+		  <div class="container-fluid">
+		    <a class="navbar-brand" href="/dashboard">Dashboard</a>
+		    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+		      <span class="navbar-toggler-icon"></span>
+		    </button>
+		    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+		      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+		        <li class="nav-item">
+		          <a class="nav-link active" aria-current="page" href="/enquiry">Add Enquiry</a>
+		        </li>
+		        <li class="nav-item">
+		          <a class="nav-link" href="/view-enqs">view Enquiries</a>
+		        </li>
+		      </ul>
+		      <form class="d-flex" role="search"action="/logout">
+		        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+		        <input type="submit" class="btn btn-outline-danger" value="logout">
+		      </form>
+		    </div>
+		  </div>
+		</nav>
+	
+   <div class="container">
+	<h3>Add New Enquiry</h3>
+	<font style="color:red;">
+		<p th:text="${emsg}"></p>
+		</font>
+		
+		<font style="color:green;">
+			<p th:text="${smsg}"></p>
+			</font>
+		
+	<form th:object="${enq}" th:action="@{/enquiry}" method="post">
+		<table>
+			<tr>
+				<td>Name :</td>
+				<td><input type="text" th:field="*{name}"></td>
+				<td><input type="hidden" th:field="*{enquiriesId}"></td>
+			</tr>
+			
+							<tr>
+								<td>phone number:</td>
+								<td><input type="number" th:field="*{phno}"></td>
+								</tr>
+								<tr>
+																<td>Course Name:</td>
+																
+																<td>
+																<select th:field="*{coursemode}">
+																<option value="">-select-</option>
+																<option value="java">java</option>
+																<option value="python">python</option>
+																<option value="Devops">Devops</option>
+																
+																</select>
+															</td>
+																</tr>
+																<tr>
+																																<td>class mode:</td>
+																																
+																																<td>
+																																<select th:field="*{classmode}">
+																																<option value="">-select-</option>
+																																<option value="offline">offline</option>
+																																<option value="online">Online</option>
+																															
+																																</select>
+																															</td>
+																																</tr>
+																																<tr>
+																																																																<td>Enq Status:</td>
+																																																																<td><select th:field="*{enqStatus}">
+																																																																<option value="">-select-</option>
+																																																																<option value="open">open</option>
+																																																																<option value="Enrolled">Enrolled</option>
+																																																																<option value="Lost">Lost</option>
+																																																															
+																																																																</select>
+																																																															</td>
+																																																																</tr>
+								<tr>
+					                <td></td>
+											<td><input type="submit" value="Submit" class="btn btn-primary"></td>
+												</tr>
+		</table>
+	</form>
+
+   </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
